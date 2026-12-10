@@ -16,7 +16,8 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Extract source code
-      run: unzip -o "deepnewpatner (4).zip" -d jetlo
+        run: |
+          unzip -o "deepnewpatner (4).zip" -d jetlo
 
       - uses: actions/setup-java@v5
         with:
@@ -34,6 +35,6 @@ jobs:
       - name: Download APK
         uses: actions/upload-artifact@v4
         with:
-          name: Jetlo-APK
+          name: Jetlo-2.0-APK
           path: jetlo/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
